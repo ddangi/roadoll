@@ -1,4 +1,5 @@
 import {DEFAULT,CATEGORIES,HAIR_COLORS,SKINS,normalize,choose,randomDoll,dollSVG,thumbnail,icon} from './doll.js';
+import {mountVillage} from './village.js';
 const $=s=>document.querySelector(s);
 const STATE_KEY='roadoll.character.v1',ALBUM_KEY='roadoll.album.v1';
 const read=(key,fallback)=>{try{return JSON.parse(localStorage.getItem(key))??fallback;}catch{return fallback;}};
@@ -64,4 +65,5 @@ function renderAlbum(){
 function validDate(date){const d=new Date(date);return Number.isNaN(d.getTime())?'나의 친구':d.toLocaleDateString('ko-KR');}
 $('#album-open').onclick=()=>{renderAlbum();$('#album-dialog').showModal();};
 $('#album-grid').addEventListener('click',e=>{const restore=e.target.closest('[data-restore]'),del=e.target.closest('[data-delete]');if(restore){setState(album[Number(restore.dataset.restore)].state);$('#album-dialog').close();toast('친구를 불러왔어. 다시 꾸며볼까?');}if(del){const n=Number(del.dataset.delete);const old=album;album=album.filter((_,i)=>i!==n);if(!persist(ALBUM_KEY,album)){album=old;toast('삭제하지 못했어요. 브라우저 저장 공간을 확인해 주세요.');}renderAlbum();}});
+mountVillage(()=>album);
 render();

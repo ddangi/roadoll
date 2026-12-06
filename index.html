@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#f6f8f2"><meta name="description" content="나만의 작은 친구를 만드는 로아돌 캐릭터 꾸미기">
-  <title>로아돌 · 나의 작은 꾸미기 세상</title><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🌼%3C/text%3E%3C/svg%3E"><link rel="stylesheet" href="style.css">
+  <title>로아돌 · 나의 작은 꾸미기 세상</title><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🌼%3C/text%3E%3C/svg%3E"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="village.css">
   <script type="module" src="app.js"></script>
 </head>
 <body>
-  <header class="header"><a class="brand" href="./" aria-label="로아돌 홈"><span class="brand-flower">✿</span><span>roa<span class="brand-light">doll</span><small>나의 작은 꾸미기 세상</small></span></a><div class="header-right"><span class="header-note">오늘은 어떤 내가 되어볼까?</span><button class="album-button" id="album-open"><span data-icon="album"></span> 내 보관함 <span class="count" id="album-count">0</span></button></div></header>
+  <header class="header"><a class="brand" href="./" aria-label="로아돌 홈"><span class="brand-flower">✿</span><span>roa<span class="brand-light">doll</span><small>나의 작은 꾸미기 세상</small></span></a><div class="header-right"><span class="header-note">오늘은 어떤 내가 되어볼까?</span><button class="album-button" id="album-open"><span data-icon="album"></span> 내 보관함 <span class="count" id="album-count">0</span></button><button class="album-button village-menu" id="village-open"><span aria-hidden="true">♧</span>마을</button></div></header>
   <main class="workspace">
     <section class="preview-panel" aria-label="내 캐릭터 미리보기">
       <div class="preview-heading"><span class="eyebrow">MY LITTLE FRIEND</span><span class="live-tag"><i></i> 나만의 캐릭터</span></div>
@@ -30,5 +30,11 @@
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
   <dialog id="save-dialog"><div class="dialog-header"><div><span class="eyebrow">HELLO, LITTLE ME</span><h2>나만의 친구가 완성됐어!</h2></div><button class="close-button" data-close="save-dialog" aria-label="닫기">×</button></div><div class="saved-preview" id="saved-preview"></div><p class="dialog-description" id="save-message">보관함에 저장했어. 이미지로도 간직해봐!</p><button class="save-button" id="download"><span data-icon="download"></span>PNG 이미지 다운로드</button><button class="secondary-button" id="share" hidden><span data-icon="share"></span>사진첩 / 다른 앱으로 보내기</button><p class="save-help">다운로드한 이미지는 기기의 ‘다운로드’ 폴더에서 찾을 수 있어요.<br>사진첩에 표시되는 위치는 기기 설정에 따라 달라요.</p></dialog>
   <dialog id="album-dialog"><div class="dialog-header"><div><span class="eyebrow">MY COLLECTION</span><h2>내 작은 친구들 <span id="album-total"></span></h2></div><button class="close-button" data-close="album-dialog" aria-label="닫기">×</button></div><p class="dialog-description">친구를 누르면 다시 꾸밀 수 있어. 최대 12명까지 보관해요.</p><div id="album-grid" class="album-grid"></div><p class="save-help">이 기기의 이 브라우저에만 저장돼요. 브라우저 데이터를 지우면 사라지니, 소중한 친구는 이미지로 다운로드해 주세요.</p></dialog>
+  <dialog id="village-dialog" class="village-dialog" aria-labelledby="village-title">
+    <div class="village-header"><div><span class="eyebrow">OUR LITTLE FOREST</span><h2 id="village-title">로아 숲 마을 <span aria-hidden="true">♧</span></h2><p>작은 친구들과 함께, 느긋한 숲속 캠핑</p></div><div class="village-header-actions"><button id="village-pause" class="village-pause" aria-pressed="false">잠깐 쉬기</button><button class="close-button" data-close="village-dialog" aria-label="마을 닫기">×</button></div></div>
+    <div class="village-status"><span id="village-resident-count">작은 친구 0명</span><span>친구를 톡 누르면 인사해요 <span class="village-touch-hint">· 옆으로 밀어 둘러보기</span></span></div>
+    <div class="village-viewport"><div class="village-world" id="village-world"><div id="villagers" class="villagers" role="group" aria-label="마을을 산책하는 친구들"></div><div id="village-empty" class="village-empty" hidden><span aria-hidden="true">✿</span><h3>첫 번째 이웃을 초대해봐!</h3><p>캐릭터를 꾸미고 ‘저장’하면<br>이 숲속 마을에서 함께 산책해요.</p><button id="village-go-create" class="save-button">친구 만들러 가기</button></div></div></div>
+    <div class="village-footer">보관함에 저장한 친구들이 이 마을에 살아요. 새로운 친구를 저장하고 다시 놀러 와요!</div>
+  </dialog>
   <dialog id="reset-dialog"><div class="dialog-header"><h2>처음부터 꾸며볼까?</h2><button class="close-button" data-close="reset-dialog" aria-label="닫기">×</button></div><p class="dialog-description">내복을 입은 처음 모습으로 돌아가요.<br>보관함에 저장한 친구들은 그대로 남아요.</p><button id="reset-confirm" class="save-button">처음 모습으로 돌아가기</button><button class="secondary-button" data-close="reset-dialog">계속 꾸미기</button></dialog>
 </body></html>

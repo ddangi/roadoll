@@ -1,3 +1,4 @@
+import {extraHair,extraMouth,extraClothes,extraShoes,extraHat} from './wardrobe.js';
 export const SKINS = ['#ffe6cc','#ffdbb9','#edbb90','#dfa273','#cd8e61','#b57650','#925b40','#70432f'];
 export const HAIR_COLORS = ['#754a30','#322c2a','#bd813d','#e0ad58','#a46655','#77718a'];
 export const DEFAULT = {gender:1,skin:1,face:0,hair:2,hairColor:1,eyes:0,nose:0,mouth:1,top:-1,bottom:-1,dress:-1,shoes:-1,hat:-1};
@@ -5,15 +6,15 @@ export const CATEGORIES = {
  gender:{label:'성별',description:'어떤 친구를 만들어볼까?',names:['남자아이','여자아이'],icon:'face'},
  skin:{label:'피부색',description:'모두 소중한, 나만의 빛깔',names:['크림빛','복숭아빛','살구빛','꿀빛','카라멜빛','밤빛','초콜릿빛','코코아빛'],icon:'skin'},
  face:{label:'얼굴형',description:'동글동글, 말랑말랑 귀여운 얼굴',names:['동그란 얼굴','통통한 얼굴','갸름한 얼굴'],icon:'face'},
- hair:{label:'헤어',description:'오늘은 어떤 머리를 해볼까?',names:['보송 단발','산뜻 숏컷','찰랑 긴 머리','양갈래 머리','몽글 곱슬머리'],icon:'hair'},
+ hair:{label:'헤어',description:'오늘은 어떤 머리를 해볼까?',names:['보송 단발','산뜻 숏컷','찰랑 긴 머리','양갈래 머리','몽글 곱슬머리','산뜻 포니테일','동글 올림머리','양쪽 만두머리','한 갈래 땋은 머리','물결 긴 머리','웨이브 단발','뾰족 숏컷'],icon:'hair'},
  eyes:{label:'눈',description:'반짝이는 눈으로 세상을 바라봐!',names:['초롱초롱','동그란 눈','반달 눈웃음','졸린 눈','반짝 별눈','윙크','사랑스러운 눈','웃는 눈'],icon:'eyes'},
  nose:{label:'코',description:'작은 코 하나로 새로운 느낌!',names:['콩알 코','동그란 코','세모 코','작은 코','오똑한 코'],icon:'nose'},
- mouth:{label:'입',description:'지금 내 기분은 어떤 표정일까?',names:['방긋 미소','활짝 웃음','작은 입','고양이 입','놀란 입'],icon:'mouth'},
- top:{label:'상의',description:'좋아하는 상의를 골라 입어봐!',names:['데이지 티셔츠','줄무늬 니트','민트 후디'],icon:'shirt'},
- bottom:{label:'하의',description:'상의와 어울리는 하의를 찾아봐!',names:['데님 반바지','체크 스커트','멜빵바지'],icon:'pants'},
- dress:{label:'원피스',description:'한 벌로 완성하는 특별한 하루',names:['데이지 원피스','피크닉 원피스','별빛 원피스'],icon:'dress'},
- shoes:{label:'신발',description:'작은 발에 꼭 맞는 신발',names:['크림 운동화','분홍 메리제인','노란 장화'],icon:'shoes'},
- hat:{label:'모자',description:'마지막으로 귀여움을 더해봐!',names:['새싹 베레모','햇살 밀짚모자','토끼 모자'],icon:'hat'}
+ mouth:{label:'입',description:'지금 내 기분은 어떤 표정일까?',names:['방긋 미소','활짝 웃음','작은 입','고양이 입','놀란 입','치아 보이는 웃음','메롱','쪽 입술'],icon:'mouth'},
+ top:{label:'상의',description:'좋아하는 상의를 골라 입어봐!',names:['데이지 티셔츠','줄무늬 니트','민트 후디','구름 긴팔 맨투맨','꽃송이 긴팔 가디건','바다 긴팔 티셔츠','고양이 티셔츠','별빛 야구 점퍼','세일러 블라우스'],icon:'shirt'},
+ bottom:{label:'하의',description:'상의와 어울리는 하의를 찾아봐!',names:['데님 반바지','체크 스커트','멜빵바지','롤업 긴 청바지','포근한 조거팬츠','코코아 긴바지','라벤더 플리츠 스커트','탐험 카고 반바지','햇살 코듀로이 바지'],icon:'pants'},
+ dress:{label:'원피스',description:'한 벌로 완성하는 특별한 하루',names:['데이지 원피스','피크닉 원피스','별빛 원피스','튤립 긴팔 원피스','리본 긴팔 원피스','달빛 긴팔 원피스','살구 멜빵 원피스','베리 도트 원피스','바다 세일러 원피스'],icon:'dress'},
+ shoes:{label:'신발',description:'작은 발에 꼭 맞는 신발',names:['크림 운동화','분홍 메리제인','노란 장화','하늘색 운동화','강아지 운동화','라벤더 벨크로화','민트 샌들','체리 앵클부츠'],icon:'shoes'},
+ hat:{label:'모자',description:'마지막으로 귀여움을 더해봐!',names:['새싹 베레모','햇살 밀짚모자','토끼 모자','별빛 야구 모자','민트 버킷햇','딸기 니트 모자'],icon:'hat'}
 };
 export function normalize(input={}) { input=input??{}; const s={...DEFAULT}; for(const key of Object.keys(s)){const v=input[key];const max=key==='hairColor'?HAIR_COLORS.length:CATEGORIES[key]?.names.length; if(Number.isInteger(v)&&v>=(['top','bottom','dress','shoes','hat'].includes(key)?-1:0)&&v<max)s[key]=v;} if(s.dress>=0){s.top=-1;s.bottom=-1;}return s; }
 export function choose(state,key,value){const next=normalize({...state,[key]:value});if((key==='top'||key==='bottom')&&value>=0){next.dress=-1;next[key]=value;}return next;}
@@ -58,7 +59,7 @@ export function noseSVG(type){return `<g transform="translate(150 193)" stroke="
  '<path d="M-2 1h4" stroke="#b87b60" stroke-width="1.8" stroke-linecap="round"/>',
  '<path d="M0-4q-2 4-3 6 3 2 6 0" fill="none" stroke="#c99070" stroke-width="1.7" stroke-linecap="round"/>'
  ][type]}</g>`;}
-export function mouthSVG(type){return `<g transform="translate(150 213)" stroke-linecap="round" stroke-linejoin="round">${[
+export function mouthSVG(type){if(type>=5)return `<g transform="translate(150 213)" stroke-linecap="round" stroke-linejoin="round">${extraMouth(type)}</g>`;return `<g transform="translate(150 213)" stroke-linecap="round" stroke-linejoin="round">${[
  '<path d="M-12-2q12 13 24 0" fill="none" stroke="#815044" stroke-width="2.8"/>',
  '<path d="M-15-4q15-4 30 0 1 19-15 19T-15-4Z" fill="#d66c57" stroke="#824a3c" stroke-width="2"/><path d="M-9 8q9-5 18 0-9 11-18 0" fill="#f39c82" stroke="none"/>',
  '<path d="M-4 1q4 2 8 0" stroke="#a06352" stroke-width="2.5" fill="none"/>',
@@ -67,8 +68,13 @@ export function mouthSVG(type){return `<g transform="translate(150 213)" stroke-
  ][type]}</g>`;}
 
 function hairSVG(s,back){
+ if(s.hair>=6)return extraHair(s,back);
  const common='fill="url(#hair)" stroke="#35312f" stroke-width="2.8" stroke-linejoin="round"';
  const line='fill="none" stroke="#252725" stroke-width="1.7" stroke-linecap="round" opacity=".45"';
+ if(s.hair===5){
+  if(back)return `<path d="M226 130q35-19 51 7 12 21 1 53-10 30 7 70-23 15-36-7l10 3q-25-28-17-65 7-29-16-40Z" ${common}/><path d="M250 151q21 18 9 48-9 24 8 47" ${line}/><path d="M63 170Q47 83 111 59q80-30 121 41 14 28 6 72l-17 27H79Z" ${common}/><path d="m235 135 10 7-5 12-10-6Z" fill="#bd9270" stroke="#805f49" stroke-width="1.6"/>`;
+  return `<path d="M61 171Q48 87 113 60q78-30 119 39 15 29 7 72l-16 16-8-47q-32-8-53-42-9 27-29 38l6-22q-20 24-40 22l9-20q-22 18-30 65Z" ${common}/><path d="M76 127q10-35 45-53m81 50q-17-15-25-32m36 20q-9-21-26-35" ${line}/><path d="M81 91q17-25 44-30" stroke="#fff" opacity=".12" stroke-width="4" fill="none" stroke-linecap="round"/>`;
+ }
  if(back)return [
   `<path d="M59 150Q48 62 126 48q83-18 115 55 10 24 5 65l2 69q-7 24-28 16l-12-13H88q-33 18-34-15Z" ${common}/><path d="M66 170q-8 48 6 70m159-70q11 49-4 70" ${line}/>`,
   `<path d="M63 168Q45 84 103 57q56-30 105 5 44 29 28 106l-15 36H79Z" ${common}/>`,
@@ -87,9 +93,16 @@ function hairSVG(s,back){
 
 function legs(){return `<g fill="url(#skin)"><path d="M112 317h34l-4 66q-11 7-25 0Z"/><path d="M154 317h34l-5 66q-14 7-25 0Z"/></g><g fill="#fffaf0"><path d="m116 368 28 1-2 24-28-1Z"/><path d="m157 369 28-1 2 24-28 1Z"/></g><path d="M116 374h27m15 0h27" stroke="#d8cbbb" stroke-width="1.6"/>`;}
 
-function arms(){const left=`<path d="M107 262q-8-5-13 5l-17 21-6 13-8 11q-4 6-1 8 3 2 7-4l-3 10q-1 5 3 5 3 0 6-8-1 9 3 9 3 0 5-10 0 7 3 6 5-2 5-14l-1-8 18-36q6-6-1-8Z"/><path d="m76 307-6 8m11-3-6 10" fill="none" stroke-width="1.1" opacity=".45"/>`;return `<g fill="url(#skin)">${left}<g transform="translate(300 0) scale(-1 1)">${left}</g></g>`;}
+function arms(){const left=`<path d="M107 262q-8-5-13 5l-17 33c-10-1-17 7-14 16 3 10 16 13 23 5 4-4 5-10 2-15l20-36q6-6-1-8Z"/>`;return `<g fill="url(#skin)">${left}<g transform="translate(300 0) scale(-1 1)">${left}</g></g>`;}
+
+// Sleeves follow the same arm pose and stop above the round hands.
+function sleeveCuffs(cuff){
+ const sleeve=`<path d="m73 294 17 9-3 7-17-9Z" fill="${cuff}" stroke-width="1.4"/>`;
+ return sleeve+`<g transform="translate(300 0) scale(-1 1)">${sleeve}</g>`;
+}
 
 function clothes(s){
+ if(s.dress>=6)return extraClothes(s);
  let out='';
  const shirt='M111 242 91 260l13 17 12-8-5 51q39 8 78 0l-5-51 12 8 13-17-20-18-27-9h-24Z';
  if(s.dress<0){
@@ -99,45 +112,79 @@ function clothes(s){
   if(s.top===0)out+=`<path d="${shirt}" fill="#f6d66f"/><path d="M136 234q14 17 28 0" fill="none" stroke="#b5954e" stroke-width="2.7"/><path d="M95 263l11 12m88 0 11-12m-92 38q37 7 74 0" fill="none" stroke="#c9aa59" stroke-width="1.4"/>${flower(150,281,16)}<circle cx="150" cy="281" r="5.6" fill="#f098a0" stroke="none"/>`;
   if(s.top===1)out+=`<path d="${shirt}" fill="#fbebce"/><path d="M115 265h70m-71 18h72m-73 18h74" fill="none" stroke="#92ad8d" stroke-width="8"/><path d="M136 234q14 18 28 0" fill="none" stroke="#ba9e72" stroke-width="3"/><path d="M113 314q37 7 74 0" fill="none" stroke="#bca785" stroke-width="1.4"/>`;
   if(s.top===2)out+=`<path d="${shirt}" fill="#a6cbb6"/><path d="M135 236q-17-12-22 7 7 24 37 16 30 8 37-16-5-19-22-7" fill="#c0ddc7"/><path d="m143 256-1 20m15-20 1 20" stroke="#fff5d9" stroke-width="2.5"/><path d="M130 294h40l-3 14h-34Z" fill="#89b49c" stroke="#6c8e7c" stroke-width="1.5"/>`;
+  if(s.top>=3&&s.top<6){
+   const color=['#b6cce1','#e7acb3','#f8edcf'][s.top-3],cuff=['#90adc6','#c98999','#7f9fae'][s.top-3];
+   out+=`<path d="M112 242 94 259 71 299 88 308 114 269 111 320Q150 328 189 320L186 269 212 308 229 299 206 259 188 242 162 233H138Z" fill="${color}"/>${sleeveCuffs(cuff)}<path d="M136 234q14 17 28 0" stroke="${cuff}" stroke-width="4" fill="none"/><path d="M112 313q38 7 76 0l1 7q-39 9-78 0Z" fill="${cuff}" stroke-width="1.4"/>`;
+   if(s.top===3)out+=`<path d="M134 285q-10-1-9-8 0-8 8-8 3-13 14-8 8-8 15 1 11-1 12 9 10 9-2 14Z" fill="#fffaf0" stroke="#7796b1" stroke-width="1.4"/>`;
+   if(s.top===4)out+=`<path d="M150 245v67" stroke="#a97080" stroke-width="1.6"/>${[261,278,295].map(y=>`<circle cx="151" cy="${y}" r="2.5" fill="#fff2d6" stroke-width="1"/>`).join('')}<path d="M122 287h16v15h-16m40-15h16v15h-16" fill="#d99aa6" stroke="#ad7786" stroke-width="1.2"/>${flower(128,266,6)}`;
+   if(s.top===5)out+=`<path d="M115 265h70m-71 17h72m-74 17h76" stroke="#8aa8b5" stroke-width="6"/><path d="m150 256v31m-10-8q10 16 20 0m-17-13h14" stroke="#d3a449" stroke-width="2.2" fill="none"/><circle cx="150" cy="256" r="2.5" fill="#fff4da" stroke="#d3a449" stroke-width="1.8"/>`;
+  }
   if(s.bottom===0)out+=`<path d="M110 313q40 8 80 0l-3 38q-13 6-31 2l-6-25-6 25q-18 4-31-2Z" fill="#91b8cc"/><path d="M112 319q38 7 76 0m-38 1v19m-27-17v11h10m44-11v11h-10" stroke="#587481" stroke-width="1.5" fill="none"/><path d="m113 344 31 2-1 9q-15 2-30-3Zm43 2 31-2v8q-15 5-30 3Z" fill="#bdd5df"/><circle cx="151" cy="321" r="2" fill="#e3bc79" stroke-width="1"/>`;
   if(s.bottom===1)out+=`<path d="M115 313h70l15 42q-50 12-100 0Z" fill="#d59d98"/><path d="m122 319-8 33m25-33-3 36m25-36 3 36m14-36 8 33M110 335h80m-83 14h86" stroke="#f8d6c0" stroke-width="4" fill="none"/><path d="M115 314h70" stroke="#9b6d64" stroke-width="6"/>`;
   if(s.bottom===2)out+=`<path d="M117 253h12v43h42v-43h12v47l7 17-5 42q-14 6-29 1l-6-29-6 29q-15 5-29-1l-5-42 7-17Z" fill="#a7bb8c"/><path d="M123 257v39m54-39v39" stroke="#d4dfb5" stroke-width="2.4"/><path d="M137 304h26v16q-13 7-26 0Z" fill="#8fa674" stroke="#65784d" stroke-width="1.5"/><circle cx="123" cy="298" r="3" fill="#efd49c"/><circle cx="177" cy="298" r="3" fill="#efd49c"/>`;
+  if(s.bottom>=3&&s.bottom<6){
+   const color=['#91aec9','#b5c5a5','#bd9e82'][s.bottom-3],trim=['#c7d6e0','#96ac85','#d6bca1'][s.bottom-3];
+   out+=`<path d="M111 314q39 7 78 0l-4 69q-12 5-28 1l-7-53-7 53q-16 4-28-1Z" fill="${color}"/><path d="M112 321q38 7 76 0m-38 1v16m-26-15v13h10m40-13v13h-10" stroke="#6d766d" stroke-width="1.3" fill="none"/><path d="M115 376h28v8q-14 4-28-1Zm42 0h28v7q-14 5-28 1Z" fill="${trim}" stroke-width="1.4"/>`;
+   if(s.bottom===3)out+=`<path d="m120 342 2 29m56-29-2 29" stroke="#c4d6e5" stroke-width="1.3"/><circle cx="151" cy="322" r="2" fill="#ead1a0" stroke-width="1"/>`;
+   if(s.bottom===4)out+=`<path d="M112 319q38 6 76 0m-43 7-2 15m14-15 2 15" stroke="#728a68" stroke-width="2.5" fill="none"/>`;
+   if(s.bottom===5)out+=`<path d="m129 337-2 35m44-35 2 35" stroke="#997c65" stroke-width="1.2"/><circle cx="151" cy="322" r="2" fill="#ebd6ae" stroke-width="1"/>`;
+  }
  }else{
-  const color=['#f3d17d','#d7a09a','#a4b6d6'][s.dress];
-  out+=`<path d="M112 243 94 259l12 16 12-9 4 24-20 64q48 14 96 0l-20-64 4-24 12 9 12-16-18-16-26-9h-24Z" fill="${color}"/><path d="M137 235q13 18 26 0" fill="none" stroke="#fff1d4" stroke-width="4"/><path d="M122 290h56" stroke="#fff0cd" stroke-width="3"/><path d="M107 350q43 12 86 0" fill="none" stroke="#8d785f" stroke-width="1.3" opacity=".5"/>`;
+  const color=['#f3d17d','#d7a09a','#a4b6d6','#c4d4b0','#e8bac2','#aab5d9'][s.dress];
+  const silhouette=s.dress>=3?'M112 243 94 259 71 299 88 308 118 266 122 290 102 354Q150 368 198 354L178 290 182 266 212 308 229 299 206 259 188 243 162 234H138Z':'M112 243 94 259l12 16 12-9 4 24-20 64q48 14 96 0l-20-64 4-24 12 9 12-16-18-16-26-9h-24Z';
+  out+=`<path d="${silhouette}" fill="${color}"/>${s.dress>=3?sleeveCuffs(['#94af82','#c68e9d','#828fb9'][s.dress-3]):''}<path d="M137 235q13 18 26 0" fill="none" stroke="#fff1d4" stroke-width="4"/><path d="M122 290h56" stroke="#fff0cd" stroke-width="3"/><path d="M107 350q43 12 86 0" fill="none" stroke="#8d785f" stroke-width="1.3" opacity=".5"/>`;
   if(s.dress===0)out+=[[130,266],[168,276],[126,316],[154,333],[179,319]].map(([x,y])=>flower(x,y,7)).join('');
   if(s.dress===1)out+=`<path d="M126 248v35m16-37v40m17-40v40m17-38v35m-52 30-9 35m28-36-3 38m17-38 3 38m12-38 12 36M118 261h64m-62 17h60m-61 35h62m-66 17h72m-76 17h80" fill="none" stroke="#f9e3d1" stroke-width="3"/><path d="m149 290-12-7v14l12-6 14 6v-14Z" fill="#fae7ce" stroke="#a37868" stroke-width="1.2"/>`;
   if(s.dress===2)out+=[[131,267],[170,277],[125,319],[152,332],[179,320]].map(([x,y])=>`<path d="m${x} ${y-6} 2 4 5 1-4 3 1 5-4-3-4 3 1-5-4-3 5-1Z" fill="#fff0bc" stroke="none"/>`).join('');
+  if(s.dress===3)out+=[[132,270],[169,278],[124,319],[153,334],[179,322]].map(([x,y])=>`<g transform="translate(${x} ${y})" stroke-width="1.2"><path d="M0 1v10m0-5-4-3m4 5 4-4" stroke="#74905f" fill="none"/><path d="m-5-5 3 2 2-5 2 5 3-2v6Q0 7-5 1Z" fill="#eaa3a2" stroke="#b77b7b"/></g>`).join('');
+  if(s.dress===4)out+=`<path d="M123 293q7 35-6 56m23-56-3 59m22-59 3 59m15-59q-7 35 6 56" fill="none" stroke="#cd98a4" stroke-width="1.4"/><path d="m150 289-15-8q-6 8 0 16l15-7 15 7q6-8 0-16Z" fill="#fff2db" stroke="#bc8796" stroke-width="1.4"/><circle cx="150" cy="289" r="3" fill="#f4d6b6" stroke="#bc8796" stroke-width="1"/>${flower(150,263,7)}`;
+  if(s.dress===5)out+=`<path d="M156 255a11 11 0 1 0 8 18 10 10 0 0 1-8-18" fill="#fff0bd" stroke="#8f97bd" stroke-width="1"/>${[[127,316],[154,334],[177,316]].map(([x,y])=>`<path d="m${x} ${y-5} 2 3 4 1-3 3 1 4-4-2-4 2 1-4-3-3 4-1Z" fill="#fff0bd" stroke="none"/>`).join('')}`;
  }
- return out;
+ return out+extraClothes(s);
 }
 
 function shoes(s){
+ if(s.shoes>=5)return extraShoes(s,SKINS[s.skin]);
  if(s.shoes<0)return `<g fill="url(#skin)"><path d="M115 388h28v13q-10 10-31 4-5-7 3-17Z"/><path d="M157 388h28q8 10 3 17-21 6-31-4Z"/></g><path d="M116 401h10m48 0h10" fill="none" stroke="#c38f70" stroke-width="1"/>`;
  const pair=(shape)=>`${shape}<g transform="translate(300 0) scale(-1 1)">${shape}</g>`;
+ if(s.shoes===3)return pair(`<path d="M114 382q12-5 28 1l1 17q4 10-6 13h-27q-9-2-4-13Z" fill="#9dcee9"/><path d="M118 383q9-4 18 0l2 14h-26Z" fill="#72b3d8" stroke="#5e8ca5" stroke-width="1.4"/><path d="m117 386 15 1m-17 4h18m-20 5h21" stroke="#fffdf3" stroke-width="2.4"/><path d="M107 402q18-6 35 0v6q-17 6-35 0Z" fill="#f5fcff" stroke-width="1.4"/><path d="M108 411h32" fill="none" stroke="#6b94ab" stroke-width="1.2"/>`);
+ if(s.shoes===4)return pair(`<path d="M114 382q12-5 28 1l1 17q4 10-6 13h-27q-9-2-4-13Z" fill="#f5e4c8"/><path d="M119 383q8-3 16 0l2 9h-21Z" fill="#dab18b" stroke="#9b795f" stroke-width="1.3"/><path d="m119 386 13 1m-14 3h15" stroke="#fff8e9" stroke-width="2"/><path d="M107 406q17 5 36 0v4q-17 6-36 0Z" fill="#fffbef" stroke-width="1.3"/><ellipse cx="125" cy="398" rx="11.5" ry="9" fill="#fff3df" stroke="#a67e5d" stroke-width="1.1"/><ellipse cx="114" cy="396" rx="3.8" ry="6.5" transform="rotate(18 114 396)" fill="#af7d59" stroke="#7e5b43" stroke-width="1"/><ellipse cx="136" cy="396" rx="3.8" ry="6.5" transform="rotate(-18 136 396)" fill="#af7d59" stroke="#7e5b43" stroke-width="1"/><g fill="#4e3c30" stroke="none"><circle cx="121" cy="395.5" r="1.3"/><circle cx="129" cy="395.5" r="1.3"/><path d="M122.7 399q2.3-2 4.6 0l-2.3 2Z"/></g><path d="M125 401q-2 3-4 0m4 0q2 3 4 0" stroke="#8c624d" stroke-width=".9" fill="none"/><g fill="#e8ad9a" stroke="none"><ellipse cx="118.5" cy="399.5" rx="1.5" ry="1"/><ellipse cx="131.5" cy="399.5" rx="1.5" ry="1"/></g>`);
  if(s.shoes===0)return pair(`<path d="M114 382q12-5 28 1l1 17q4 10-6 13h-27q-9-2-4-13Z" fill="#fff9e9"/><path d="M118 383q9-4 18 0l2 14h-26Z" fill="#dfbd64" stroke-width="1.5"/><path d="m117 386 15 1m-17 4h18m-20 5h21" stroke="#fffaf0" stroke-width="2.4"/><path d="M107 402q18-6 35 0v6q-17 6-35 0Z" fill="#fffdf6" stroke-width="1.4"/><path d="M108 411h32" fill="none" stroke="#9d9582" stroke-width="1.2"/>`);
  if(s.shoes===1)return pair(`<path d="M114 387q13-6 28 1l1 13q3 10-8 12h-25q-10-3-5-12Z" fill="#d6989a"/><path d="M119 385h19l-1 12h-23Z" fill="#fff4e5" stroke-width="1.3"/><path d="m115 391 25 1" stroke="#ac7277" stroke-width="4"/><circle cx="115" cy="391" r="2.5" fill="#efcd80" stroke-width="1"/><path d="M107 408q15 6 34 0" stroke="#8d6769" stroke-width="2" fill="none"/>`);
  return pair(`<path d="M114 367q15 4 30 0l-2 33q4 10-7 13h-26q-10-3-5-14l10-9Z" fill="#ebc970"/><path d="M115 371q13 3 27 0" stroke="#fff0b5" stroke-width="4"/><path d="M105 406q16 6 36 0" stroke="#ab8d46" stroke-width="3" fill="none"/>`);
 }
 
-function hatSVG(s){return [
- `<path d="M65 109q-10-45 83-49 89 0 91 45-36 22-94 15Z" fill="#78937b"/><path d="M78 113q70 15 145-3" stroke="#5d7860" stroke-width="8" fill="none" stroke-linecap="round"/><path d="M150 62V48" stroke="#5c785e" stroke-width="7" stroke-linecap="round"/><path d="M151 54q-22 4-22-13 22-2 22 13" fill="#aec897"/>`,
- `<ellipse cx="150" cy="113" rx="111" ry="23" fill="#d8b46d"/><path d="M81 107q4-62 69-63 64 1 69 63Z" fill="#ead095"/><path d="M83 94q67 18 134 0v13q-67 18-134 0Z" fill="#a9b88c"/><path d="M95 75q53 14 110 0m-114 9q60 15 118 0" stroke="#d9bc7d" stroke-width="2" fill="none"/>${flower(204,102,12)}`,
- `<path d="M91 82Q68 7 94 12q26-1 31 60m50 0q6-73 32-60 22 13-2 70" fill="#f5efe2" stroke="#655b4c" stroke-width="2"/><path d="M100 66q-15-38-6-40 11 3 16 41m82-1q17-36 13-40-12 3-15 41" fill="#e7b5ac"/><path d="M67 124Q54 59 150 58q96 1 83 66l-21 11q-8-27-62-27-54 0-62 27Z" fill="#f5efe2" stroke="#655b4c" stroke-width="2"/><circle cx="133" cy="86" r="3" fill="#716357"/><circle cx="167" cy="86" r="3" fill="#716357"/><path d="m146 95 4 3 4-3" stroke="#c8958b" stroke-width="3" fill="none"/>`
- ][s.hat]||'';}
+// The crown and hair occlusion use one shared fit for each hairstyle.
+// This keeps the original hair above the brim from protruding through the hat.
+function hatTransform(s){
+ const [width,dy]=[[1,0],[.99,-1],[1,0],[1.02,0],[1.13,-3],[1,0],[1,0],[1.02,0],[1,0],[1.05,-1],[1.05,0],[1.02,-1]][s.hair];
+ return `translate(150 ${118+dy}) scale(${width} 1) translate(-150 -118)`;
+}
+function hairUnderHat(s,back){return s.hat<0?hairSVG(s,back):`<g clip-path="url(#hatHair)">${hairSVG(s,back)}</g>`;}
+function hatSVG(s){
+ if(s.hat<0)return '';
+ if(s.hat>=3)return `<g data-part="hat" transform="${hatTransform(s)}">${extraHat(s)}</g>`;
+ const hats=[
+  `<path d="M52 109Q42 66 83 45q34-21 75-15 75-2 91 56 10 22-5 31-96 28-192-8Z" fill="#8aa087"/><path d="M54 111q96 31 190 4l-3 12q-91 26-184-3Z" fill="#607c64" stroke-width="1.8"/><path d="M64 100Q60 69 96 52" stroke="#b7c3a0" stroke-width="2" fill="none" opacity=".6"/><path d="M150 34V24" stroke="#5c785e" stroke-width="6"/><path d="M151 30q-21 3-22-12 21-2 22 12" fill="#aec897"/>`,
+  `<ellipse cx="150" cy="116" rx="125" ry="21" fill="#e7c985"/><path d="M52 111Q56 28 150 28q94 0 98 83-98 28-196 0Z" fill="#efd69c"/><path d="M55 95q95 24 190 0l3 16q-98 28-196 0Z" fill="#aabb8c" stroke-width="1.8"/><path d="M66 74q84 20 168 0M61 85q89 21 178 0" stroke="#d4b87a" stroke-width="1.7" fill="none"/>${flower(220,105,12)}`,
+  `<path d="M95 69Q64-18 91-15q26 0 35 78m48 0q9-78 35-78 27-3-4 84" fill="#faf2e3"/><path d="M102 54Q81-4 94-3q14 2 18 57m76 0q4-55 18-57 13-1-8 57" fill="#e9b9af" stroke="none"/><path d="M50 121Q42 37 150 38q108-1 100 83l-19 16q-7-16-24-17-57 21-114 0-17 1-24 17Z" fill="#faf2e3"/><path d="M63 114q87 33 174 0" stroke="#dfd2bc" stroke-width="2" fill="none"/><circle cx="132" cy="85" r="3" fill="#716357" stroke="none"/><circle cx="168" cy="85" r="3" fill="#716357" stroke="none"/><path d="m145 95 5 4 5-4m-5 4v4" stroke="#c8958b" stroke-width="2.5" fill="none"/>`
+ ];
+ return `<g data-part="hat" transform="${hatTransform(s)}">${hats[s.hat]}</g>`;
+}
 
-function renderDollSVG(input,{viewBox='0 0 300 440',label='나의 로아돌 캐릭터'}={}){
+function renderDollSVG(input,{viewBox,label='나의 로아돌 캐릭터'}={}){
  const s=normalize(input),skin=SKINS[s.skin],hair=HAIR_COLORS[s.hairColor];
+ viewBox??=s.hat===2?'0 -38 300 478':'0 0 300 440';
  const face=[
   'M72 150Q70 91 150 91q80 0 78 59l-2 34q-3 53-76 57-73-4-76-57Z',
   'M69 151Q68 92 150 92q82 0 81 59l3 35q-2 54-84 57-82-3-84-57Z',
   'M77 150Q76 92 150 92q74 0 73 58v31q-3 41-73 62-70-21-73-62Z'
  ][s.face];
- return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${viewBox}" role="img" aria-label="${label}"><defs><linearGradient id="skin" x2="0" y2="1"><stop stop-color="${skin}"/><stop offset="1" stop-color="${skin}"/></linearGradient><linearGradient id="hair" x2=".5" y2="1"><stop stop-color="${lighten(hair,.07)}"/><stop offset="1" stop-color="${hair}"/></linearGradient><linearGradient id="pajama" x2="0" y2="1"><stop stop-color="#fff3d9"/><stop offset="1" stop-color="#f3e2c5"/></linearGradient><radialGradient id="blush"><stop stop-color="#ed9484" stop-opacity=".55"/><stop offset="1" stop-color="#ed9484" stop-opacity="0"/></radialGradient><linearGradient id="faceShade"><stop stop-color="${skin}"/><stop offset="1" stop-color="${skin}"/></linearGradient></defs>
+ return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${viewBox}" role="img" aria-label="${label}"><defs><clipPath id="hatHair"><path d="M-60 112Q150 143 360 112V500H-60Z" transform="${hatTransform(s)}"/></clipPath><linearGradient id="skin" x2="0" y2="1"><stop stop-color="${skin}"/><stop offset="1" stop-color="${skin}"/></linearGradient><linearGradient id="hair" x2=".5" y2="1"><stop stop-color="${lighten(hair,.07)}"/><stop offset="1" stop-color="${hair}"/></linearGradient><linearGradient id="pajama" x2="0" y2="1"><stop stop-color="#fff3d9"/><stop offset="1" stop-color="#f3e2c5"/></linearGradient><radialGradient id="blush"><stop stop-color="#ed9484" stop-opacity=".55"/><stop offset="1" stop-color="#ed9484" stop-opacity="0"/></radialGradient><linearGradient id="faceShade"><stop stop-color="${skin}"/><stop offset="1" stop-color="${skin}"/></linearGradient></defs>
  <g stroke="${INK}" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
- <g data-part="hair-back" transform="translate(18 -20) scale(.88)">${hairSVG(s,true)}</g>
+ <g data-part="hair-back" transform="translate(18 -20) scale(.88)">${hairUnderHat(s,true)}</g>
  <g data-part="body" transform="translate(-9 -73.3) scale(1.06 1.18)">${legs()}<path d="M138 224h24v29h-24Z" fill="${skin}"/>${arms()}${clothes(s)}${shoes(s)}</g>
- <g data-part="head" transform="translate(18 -20) scale(.88)"><g fill="${skin}"><ellipse cx="73" cy="176" rx="14" ry="20"/><ellipse cx="227" cy="176" rx="14" ry="20"/></g><path d="M75 167q-12-5-6 12l7 6m149-18q12-5 6 12l-7 6" fill="none" stroke="#bb886d" stroke-width="2"/><path d="${face}" fill="${skin}"/><g stroke="none"><ellipse cx="97" cy="202" rx="20" ry="14" fill="url(#blush)"/><ellipse cx="203" cy="202" rx="20" ry="14" fill="url(#blush)"/></g><path d="M99 139q13-9 27-2m48 0q14-7 27 2" fill="none" stroke="${hair}" stroke-width="2.8"/>${eyesSVG(s.eyes)}${noseSVG(s.nose)}${mouthSVG(s.mouth)}${hairSVG(s,false)}${s.gender===1&&s.hat<0?`<g transform="translate(222 143) rotate(15)" stroke="#966153" stroke-width="1.6"><path d="M0 0-10-7q-5 7 0 14Zm0 0 10-7q5 7 0 14Z" fill="#e5b3a0"/><circle r="3" fill="#f5d0b8"/></g>`:''}${s.hat===2?`<g transform="translate(0 18)">${hatSVG(s)}</g>`:hatSVG(s)}</g></g></svg>`;
+ <g data-part="head" transform="translate(18 -20) scale(.88)"><g fill="${skin}"><ellipse cx="73" cy="176" rx="14" ry="20"/><ellipse cx="227" cy="176" rx="14" ry="20"/></g><path d="M75 167q-12-5-6 12l7 6m149-18q12-5 6 12l-7 6" fill="none" stroke="#bb886d" stroke-width="2"/><path d="${face}" fill="${skin}"/><g stroke="none"><ellipse cx="97" cy="202" rx="20" ry="14" fill="url(#blush)"/><ellipse cx="203" cy="202" rx="20" ry="14" fill="url(#blush)"/></g><path d="M99 139q13-9 27-2m48 0q14-7 27 2" fill="none" stroke="${hair}" stroke-width="2.8"/>${eyesSVG(s.eyes)}${noseSVG(s.nose)}${mouthSVG(s.mouth)}${hairUnderHat(s,false)}${hatSVG(s)}</g></g></svg>`;
 }
 
 export function thumbnail(key,i,state){
@@ -147,11 +194,11 @@ export function thumbnail(key,i,state){
  if(['face','hair','eyes','nose','mouth'].includes(key))s.hat=-1;
  if(key==='face')s.hair=1;
  if(['top','bottom'].includes(key))s.dress=-1;
- const views={gender:'43 18 214 209',face:'65 65 170 143',hair:'22 10 256 278',eyes:'90 110 120 65',nose:'134 140 32 25',mouth:'128 156 44 34',top:'76 192 148 119',bottom:'91 266 118 96',dress:'82 196 136 156',shoes:'91 350 118 70',hat:'30 -26 240 155'};
- if(key==='hat')s.hair=1;
+ const views={gender:'43 18 214 209',face:'65 65 170 143',hair:'22 10 256 278',eyes:'90 110 120 65',nose:'134 140 32 25',mouth:'128 156 44 34',top:'76 192 148 119',bottom:'91 274 118 115',dress:'82 196 136 156',shoes:'91 350 118 70',hat:'8 -45 284 185'};
+ // Hat thumbnails retain the selected hairstyle and its fit.
  return dollSVG(s,{viewBox:views[key]||'0 0 300 440',label:CATEGORIES[key].names[i]});
 }
 
 let svgSequence=0;
 function lighten(hex,amount=.15){return '#'+hex.slice(1).match(/../g).map(v=>Math.round(parseInt(v,16)*(1-amount)+255*amount).toString(16).padStart(2,'0')).join('');}
-export function dollSVG(input,options){const suffix=`d${++svgSequence}`;return renderDollSVG(input,options).replace(/id="(skin|hair|pajama|blush|faceShade)"/g,(_,id)=>`id="${id}-${suffix}"`).replace(/url\(#(skin|hair|pajama|blush|faceShade)\)/g,(_,id)=>`url(#${id}-${suffix})`);}
+export function dollSVG(input,options){const suffix=`d${++svgSequence}`;return renderDollSVG(input,options).replace(/id="(skin|hair|pajama|blush|faceShade|hatHair)"/g,(_,id)=>`id="${id}-${suffix}"`).replace(/url\(#(skin|hair|pajama|blush|faceShade|hatHair)\)/g,(_,id)=>`url(#${id}-${suffix})`);}
