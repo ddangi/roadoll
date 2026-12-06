@@ -1,4 +1,5 @@
 import {dollSVG} from './doll.js';
+import {rowoonShopSVG} from './rowoon-shop.js';
 
 // Connected paths keep walkers out of the tents, pond and campfire.
 export const WALK_NODES=[
@@ -14,7 +15,7 @@ const tree=(x,y,scale=1,type='pine')=>`<use href="#camp-${type}" transform="tran
 const flowers=(x,y,color='#fff8d3')=>`<g transform="translate(${x} ${y})" fill="${color}" stroke="none"><circle cx="-4" cy="-2" r="3.5"/><circle cx="4" cy="-2" r="3.5"/><circle cy="-7" r="3.5"/><circle cy="3" r="3.5"/><circle r="2.5" fill="#e7b55d"/></g>`;
 export function campsiteSVG(){
  const forest=[[230,288,.95],[330,247,1.05],[430,253,.87],[505,245,1.02],[607,251,.94],[712,246,1.06],[811,256,.96],[925,276,1.07],[1017,343,1],[172,362,1.08],[1050,439,.85]];
- return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 760" class="camp-landscape" role="img" aria-label="푸른 바다 위 작은 숲속 캠핑장 섬. 텐트와 오두막, 모닥불, 연못과 꽃이 있어요."><defs>
+ return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 760" class="camp-landscape" role="img" aria-label="푸른 바다 위 작은 숲속 캠핑장 섬. 텐트와 오두막, 로멍이가 운영하는 로운 상점, 모닥불과 연못이 있어요."><defs>
  <linearGradient id="camp-sea" x2="0" y2="1"><stop stop-color="#d8eee2"/><stop offset="1" stop-color="#a9d5ce"/></linearGradient>
  <linearGradient id="camp-grass" x2=".3" y2="1"><stop stop-color="#c4d59b"/><stop offset="1" stop-color="#9fbe82"/></linearGradient>
  <radialGradient id="camp-glow"><stop stop-color="#ffcd7b" stop-opacity=".65"/><stop offset="1" stop-color="#ffcd7b" stop-opacity="0"/></radialGradient>
@@ -33,7 +34,8 @@ export function campsiteSVG(){
  <g fill="#c8b987" opacity=".55">${[[350,435],[450,388],[543,486],[680,566],[766,482],[761,369],[583,346],[388,565],[288,487]].map(([x,y])=>`<ellipse cx="${x}" cy="${y}" rx="4" ry="2"/>`).join('')}</g>
  ${forest.map(([x,y,s],i)=>tree(x,y,s,i%3===0?'round':'pine')).join('')}
  <g transform="translate(283 347)" stroke="#9f885e" stroke-width="2" stroke-linejoin="round"><ellipse cy="36" rx="127" ry="28" fill="#66895c" opacity=".15" stroke="none"/><path d="m-106 29 96-137 105 137-40 26h-120Z" fill="#e5c26e"/><path d="m-10-108 24 132 81 5Z" fill="#f6d98a"/><path d="m-106 29 96-137 24 132Z" fill="#fff0c3"/><path d="m-10-108-27 145 51-13Z" fill="#b89152"/><path d="m-10-108 24 132h-51Z" fill="#6e8c7d"/><path d="m-106 29-17 11m218-11 22 11" stroke="#7d8967"/><path d="m-127 42 8-9m237 9-4-9" stroke="#8b7350"/><path d="M-75 11q5-21 21-38" stroke="#e6c685" stroke-width="2" fill="none"/></g>
- <g transform="translate(892 321)" stroke="#947d5c" stroke-width="2" stroke-linejoin="round"><ellipse cy="45" rx="111" ry="24" fill="#66895c" opacity=".15" stroke="none"/><path d="M-83-49H83v95H-83Z" fill="#d5b683"/><path d="M-76-30H76m-152 20H76m-152 20H76m-152 20H76" stroke="#c09d70"/><path d="m-104-45 104-88 104 88-22 14-82-69-82 69Z" fill="#769b8d" stroke="#5e8074"/><path d="M-15-16h40v62h-40Z" fill="#9d8567"/><circle cx="17" cy="19" r="3" fill="#e6ca87"/><rect x="-66" y="-14" width="32" height="31" rx="5" fill="#f3df9d"/><path d="M-50-13v30m-15-15h30" stroke="#b39a70"/><path d="M35 0h25v25H35Z" fill="#f3df9d"/><path d="M47 1v23" stroke="#b39a70"/><path d="M-23 47h56v9h-56Z" fill="#be9f73"/></g>
+ <g transform="translate(892 321)" stroke="#947d5c" stroke-width="2" stroke-linejoin="round"><ellipse cy="45" rx="111" ry="24" fill="#66895c" opacity=".15" stroke="none"/><path d="M-83-49H83v95H-83Z" fill="#d5b683"/><path d="M-76-30H76m-152 20H76m-152 20H76m-152 20H76" stroke="#c09d70"/><g data-part="cabin-roof"><path d="M-104-45 0-133 104-45Z" fill="#769b8d" stroke="#5e8074"/><path d="M0-133 104-45H78Z" fill="#6b8f80" stroke="none"/><path d="M-37-97h74m-95 19H58m-139 19H81" stroke="#96b1a0" stroke-width="1.5" opacity=".65"/><path d="M-104-45H104l-5 11H-99Z" fill="#638879" stroke="#5e8074"/></g><path d="M-15-16h40v62h-40Z" fill="#9d8567"/><circle cx="17" cy="19" r="3" fill="#e6ca87"/><rect x="-66" y="-14" width="32" height="31" rx="5" fill="#f3df9d"/><path d="M-50-13v30m-15-15h30" stroke="#b39a70"/><path d="M35 0h25v25H35Z" fill="#f3df9d"/><path d="M47 1v23" stroke="#b39a70"/><path d="M-23 47h56v9h-56Z" fill="#be9f73"/></g>
+ ${rowoonShopSVG()}
  <g transform="translate(937 528)"><ellipse rx="103" ry="58" fill="#b1be83"/><ellipse cy="3" rx="91" ry="48" fill="#87bcb5" stroke="#78a69d" stroke-width="3"/><path d="M-55-4q45 13 94 0m-73 22q31 8 64 0" stroke="#bfe1cb" stroke-width="3" fill="none"/><ellipse cx="-48" cy="-6" rx="15" ry="6" fill="#b3ca8a"/><ellipse cx="42" cy="22" rx="13" ry="5" fill="#b3ca8a"/>${flowers(43,18,'#f8d8ca')}<g fill="#d0c6a2" stroke="#ada985" stroke-width="1.5"><ellipse cx="-75" cy="-29" rx="19" ry="12"/><ellipse cx="76" cy="-22" rx="14" ry="10"/><ellipse cx="65" cy="40" rx="19" ry="10"/></g></g>
  <g transform="translate(622 434)"><ellipse rx="98" ry="48" fill="url(#camp-glow)"/><g stroke="#9b8264" stroke-width="2" fill="#c8bc9a">${Array.from({length:9},(_,i)=>{const a=i*Math.PI*2/9;return `<ellipse cx="${Math.cos(a)*38}" cy="${Math.sin(a)*18}" rx="10" ry="7"/>`;}).join('')}</g><path d="m-27 1 50 13m-42 0L27 1" stroke="#8c6c4b" stroke-width="12" stroke-linecap="round"/><path d="m-27 1 50 13m-42 0L27 1" stroke="#b78b5a" stroke-width="5" stroke-linecap="round"/><g class="camp-fire"><path d="M-22-8q-10-24 6-39 2 18 10 12 2-18 13-32 0 27 14 34 21 36-6 45-27 8-37-20Z" fill="#df975c" stroke="#c38450" stroke-width="1.5"/><path d="M-9-4q-9-14 3-28 3 13 8 10l5-13q20 33-1 38-10 2-15-7Z" fill="#f8d58a"/></g></g>
  <g transform="translate(370 526) rotate(-10)"><path d="M-69-37H62v67H-69Z" fill="#dba39c" stroke="#bc867a" stroke-width="2"/><path d="M-63-33h119v59H-63Z" fill="none" stroke="#f9e5c0" stroke-width="3" stroke-dasharray="9 6"/><path d="M-60-14H53m-113 21H53m-85-38v54m29-54v54m29-54v54" stroke="#eed0b4" opacity=".6" stroke-width="3"/><ellipse cx="-16" cy="-5" rx="22" ry="11" fill="#f6e5bd" stroke="#c6ad85" stroke-width="2"/><circle cx="-17" cy="-8" r="8" fill="#c39369"/><path d="M20-24h23v24H20Z" fill="#b8cebd" stroke="#819e8b" stroke-width="2"/><path d="M43-19q13 0 11 10-2 6-11 5" fill="none" stroke="#819e8b" stroke-width="3"/></g>
@@ -54,6 +56,9 @@ export function mountVillage(getResidents){
  const dialog=document.querySelector('#village-dialog'),world=document.querySelector('#village-world');
  const layer=document.querySelector('#villagers'),pause=document.querySelector('#village-pause');
  world.insertAdjacentHTML('afterbegin',campsiteSVG());
+ world.insertAdjacentHTML('beforeend','<button id="rowoon-shop" class="rowoon-shop" aria-label="로운 상점의 로멍이에게 인사하기" aria-expanded="false" aria-controls="rowoon-greeting"><span id="rowoon-greeting" class="rowoon-greeting" role="status" hidden>안녕하세요! 로운 상점의 로멍이에요 🐾</span></button>');
+ const shop=document.querySelector('#rowoon-shop'),shopGreeting=document.querySelector('#rowoon-greeting');
+ shop.addEventListener('click',()=>{shopGreeting.hidden=!shopGreeting.hidden;shop.setAttribute('aria-expanded',String(!shopGreeting.hidden));});
  let actors=[],frame=0,last=0,paused=false;
  const greetings=['안녕! 반가워 🌼','숲길 산책 중이야!','같이 캠핑하자!','여기 정말 포근해!'];
  const paint=actor=>{actor.element.style.left=`${actor.x/12}%`;actor.element.style.top=`${actor.y/7.6}%`;actor.element.style.zIndex=Math.round(actor.y);actor.element.querySelector('.villager-doll').style.setProperty('--facing',actor.facing);};
@@ -84,7 +89,12 @@ export function mountVillage(getResidents){
    element.addEventListener('click',()=>{actor.wait=3;actor.speech=3;actor.bubble.textContent=greetings[Math.floor(Math.random()*greetings.length)];actor.bubble.hidden=false;element.classList.remove('walking');});
    layer.append(element);actors.push(actor);paint(actor);
   });
-  dialog.showModal();last=performance.now();if(actors.length)frame=requestAnimationFrame(tick);
+  shopGreeting.hidden=true;shop.setAttribute('aria-expanded','false');
+  dialog.showModal();
+  const viewport=world.parentElement;
+  viewport.scrollLeft=Math.max(0,(viewport.scrollWidth-viewport.clientWidth)/2);
+  viewport.scrollTop=Math.max(0,(viewport.scrollHeight-viewport.clientHeight)*.35);
+  last=performance.now();if(actors.length)frame=requestAnimationFrame(tick);
  });
  pause.addEventListener('click',()=>{paused=!paused;updatePause();});
  dialog.addEventListener('close',()=>{cancelAnimationFrame(frame);frame=0;actors=[];layer.replaceChildren();});
