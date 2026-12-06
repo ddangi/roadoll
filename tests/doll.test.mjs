@@ -1,0 +1,8 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { DEFAULT, CATEGORIES, normalize, choose, randomDoll, dollSVG } from '../doll.js';
+test('invalid stored values cannot enter the doll state',()=>{assert.deepEqual(normalize({skin:999,hair:-1,hat:'oops',eyes:null}),DEFAULT);assert.deepEqual(normalize(null??{}),DEFAULT);});
+test('dress replaces separates; selecting separates removes dress',()=>{let s=choose({...DEFAULT,top:1,bottom:2},'dress',0);assert.equal(s.top,-1);assert.equal(s.bottom,-1);s=choose(s,'top',2);assert.equal(s.dress,-1);assert.equal(s.top,2);s=choose(s,'bottom',1);assert.equal(s.top,2);assert.equal(s.bottom,1);});
+test('all requested options generate valid standalone SVG text',()=>{const expected={gender:2,skin:8,face:3,hair:5,eyes:8,nose:5,mouth:5,top:3,bottom:3,dress:3,shoes:3,hat:3};for(const [key,n]of Object.entries(expected)){assert.equal(CATEGORIES[key].names.length,n);for(let i=0;i<n;i++){const svg=dollSVG(choose(DEFAULT,key,i));assert.ok(svg.startsWith('<svg xmlns='));assert.ok(svg.endsWith('</svg>'));assert.ok(!/undefined|NaN/.test(svg));}}});
+test('random outfits always obey clothing rules and valid ranges',()=>{for(let i=0;i<300;i++){const s=randomDoll();assert.deepEqual(s,normalize(s));if(s.dress>=0){assert.equal(s.top,-1);assert.equal(s.bottom,-1);}}});
+test('independent SVGs have distinct gradient ids in preview and album',()=>{const a=dollSVG(DEFAULT),b=dollSVG({...DEFAULT,skin:7});const ids=svg=>[...svg.matchAll(/id="([^"]+)"/g)].map(x=>x[1]);assert.ok(ids(a).every(id=>!ids(b).includes(id)));for(const svg of [a,b])for(const m of svg.matchAll(/url\(#([^)]+)\)/g))assert.ok(ids(svg).includes(m[1]));});
